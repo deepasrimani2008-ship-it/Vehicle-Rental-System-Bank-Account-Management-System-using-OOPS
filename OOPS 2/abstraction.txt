@@ -1,0 +1,78 @@
+import java.util.*;
+abstract class Vehicle {
+    protected String model;
+    protected String vehicleNo;
+    protected String type;
+    protected double rentPerDay;
+    Vehicle(String a, String b, String c, double d) {
+        this.model = a;
+        this.vehicleNo = b;
+        this.type = c;
+        this.rentPerDay = d;
+    }
+    abstract double calculateRent(int days);
+    abstract void displayInfo(int days);
+}
+class Car extends Vehicle {
+    Car(String a, String b, String c, double d) {
+        super(a, b, c, d);
+    }
+    double calculateRent(int days) {
+        return rentPerDay * days;
+    }
+    void displayInfo(int days) {
+        System.out.println("Vehicle Model: " + model);
+        System.out.println("Vehicle No: " + vehicleNo);
+        System.out.println("Type: " + type);
+        System.out.println("Rent per Day: " + rentPerDay);
+        System.out.println("Total Rent for " + days + " days: " + calculateRent(days));
+        System.out.println("Vehicle Category: Car");
+    }
+}
+class Bike extends Vehicle {
+    Bike(String a, String b, String c, double d) {
+        super(a, b, c, d);
+    }
+    double calculateRent(int days) {
+        return rentPerDay * days;
+    }
+    void displayInfo(int days) {
+        System.out.println("Vehicle Model: " + model);
+        System.out.println("Vehicle No: " + vehicleNo);
+        System.out.println("Type: " + type);
+        System.out.println("Rent per Day: " + rentPerDay);
+        System.out.println("Total Rent for " + days + " days: " + calculateRent(days));
+        System.out.println("Vehicle Category: Bike");
+    }
+}
+public class Solution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter vehicle type (1 for Car, 2 for Bike):");
+        int typeChoice = sc.nextInt();
+        sc.nextLine(); 
+        System.out.println("Enter vehicle model:");
+        String model = sc.nextLine();
+        System.out.println("Enter vehicle number:");
+        String vehicleNo = sc.nextLine();
+        System.out.println("Enter vehicle type (e.g., SUV, Sedan, Sports):");
+        String type = sc.nextLine();
+        System.out.println("Enter rent per day:");
+        double rentPerDay = sc.nextDouble();
+        System.out.println("Enter number of rental days:");
+        int days = sc.nextInt();
+        Vehicle vehicle;
+        if (typeChoice == 1) {
+            vehicle = new Car(model, vehicleNo, type, rentPerDay);
+        } else if (typeChoice == 2) {
+            vehicle = new Bike(model, vehicleNo, type, rentPerDay);
+        } else {
+            System.out.println("Invalid vehicle type selected.");
+            sc.close();
+            return;
+        }
+        System.out.println("\nVehicle Details:");
+        vehicle.displayInfo(days);
+        sc.close();
+    }
+}

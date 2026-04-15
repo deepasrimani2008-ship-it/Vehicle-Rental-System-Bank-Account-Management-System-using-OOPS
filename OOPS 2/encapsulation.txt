@@ -1,0 +1,115 @@
+
+import java.util.Scanner;
+class BankAccount {
+ private String accountNumber;
+ private String accountHolderName;
+ private String accountType;
+ private String  branchName;
+private String ifscCode;
+ private long phoneNumber; 
+ private double balance;
+ public void setAccountNumber(String b) {
+ this.accountNumber = b;
+ }
+ public void setAccountHolderName(String c) {
+ this.accountHolderName = c;
+ }
+ public void setAccountType(String d) {
+ this.accountType = d;
+ }
+ public void setBranchName(String e) {
+ this.branchName = e;
+ }
+ public void setIfscCode(String f) {
+ this.ifscCode = f;
+ }
+ public void setPhoneNumber(long g) {
+this.phoneNumber = g;
+ }
+ public void setBalance(double h) {
+ this.balance = h;
+ }
+ public String getAccountNumber() {
+ return accountNumber;
+ }
+ public String getAccountHolderName() {
+ return accountHolderName;
+ }
+ public String getAccountType() {
+ return accountType;
+ }
+ public String getBranchName() {
+return branchName;
+ }
+ public String getIfscCode() {
+ return ifscCode;
+ }
+ public long getPhoneNumber() {
+ return phoneNumber;
+ }
+ public double getBalance() {
+ return balance;
+ }
+ void deposit(double amount) {
+ if (amount <= 0) {
+ System.out.println("Invalid Transaction");
+ } else {
+ balance += amount;
+ System.out.printf("Deposit Successful. Balance: %.1f\n", balance);
+ }
+ }
+ void withdraw(double amount) {
+ if (amount <= 0 || amount > balance) {
+System.out.println("Invalid Transaction");
+ } else {
+ balance -= amount;
+ System.out.printf("Withdrawal Successful. Balance: %.1f\n", balance);
+ }
+ }
+void display() {
+ System.out.println("\nAccount Details:");
+ System.out.println("Account Number: " + accountNumber);
+ System.out.println("Holder Name : " + accountHolderName);
+ System.out.println("Account Type : " + accountType);
+ System.out.println("Branch Name : " + branchName);
+ System.out.println("IFSC Code : " + ifscCode);
+ System.out.println("Phone Number : " + phoneNumber);
+ System.out.printf("Balance : %.1f\n", balance);
+ }
+}
+public class Main {
+ public static void main(String[] args) {
+ Scanner sc = new Scanner(System.in);
+ BankAccount a = new BankAccount();
+ System.out.println("Enter the account number:");
+ String accountNumber = sc.nextLine();
+ a.setAccountNumber(accountNumber);
+ System.out.println("Enter the account holder's name:");
+ String holderName = sc.nextLine();
+a.setAccountHolderName(holderName);
+ System.out.println("Enter the account type:");
+ String accountType = sc.nextLine();
+ a.setAccountType(accountType);
+ System.out.println("Enter the branch name:");
+ String branchName = sc.nextLine();
+ a.setBranchName(branchName);
+System.out.println("Enter the IFSC code:");
+ String ifsc = sc.nextLine();
+ a.setIfscCode(ifsc);
+ System.out.println("Enter the phone number:");
+ long phone = sc.nextLong();
+ a.setPhoneNumber(phone);
+ System.out.println("Enter the initial balance:");
+ double balance = sc.nextDouble();
+ a.setBalance(balance);
+ a.display();
+ System.out.println("Enter deposit amount:");
+double depositAmount = sc.nextDouble();
+ a.deposit(depositAmount);
+ System.out.println("Enter withdrawal amount:");
+ double withdrawAmount = sc.nextDouble();
+ a.withdraw(withdrawAmount);
+ a.display();
+ }
+}
+ 
